@@ -1,0 +1,241 @@
+---
+import '@fontsource-variable/montserrat/wght.css';
+import '../styles/global.css';
+import { settings } from '../site.config';
+import { getPortfolio, hasResume } from '../lib/helpers';
+
+interface Props {
+  title?: string;
+}
+
+const p = await getPortfolio();
+const pageTitle = Astro.props.title ? `${Astro.props.title} | ${p.name}` : `${p.name} | ${p.tagline}`;
+const description = p.intro;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const year = new Date().getFullYear();
+
+const nav = [
+  { label: 'About', to: '/#about' },
+  { label: 'Projects', to: '/#projects' },
+  { label: 'Experience', to: '/#experience' },
+  { label: 'Contact', to: '/#contact' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {settings.hideFromSearchEngines && <meta name="robots" content="noindex, nofollow" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#1d4c78" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="wordmark" href="/#top">
+          <span class="wm-name">{p.name}</span>
+          <span class="wm-tag">{p.tagline}</span>
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            {nav.map((item) => <li><a href={item.to}>{item.label}</a></li>)}
+          </ul>
+        </nav>
+        {
+          hasResume ? (
+            <a class="btn btn-primary header-btn" href="/resume.pdf">Résumé</a>
+          ) : (
+            <a class="btn btn-primary header-btn" href={`mailto:${p.email}`}>Email me</a>
+          )
+        }
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap foot">
+        <a class="wordmark light" href="/#top">
+          <span class="wm-name">{p.name}</span>
+          <span class="wm-tag">{p.tagline}</span>
+        </a>
+        <ul>
+          <li><a href={`mailto:${p.email}`}>Email</a></li>
+          {p.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}
+          {hasResume && <li><a href="/resume.pdf">Résumé</a></li>}
+        </ul>
+        <p class="copy">© {year} {p.name}</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgb(255 255 255 / 0.96);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem 2rem;
+    min-height: 4.5rem;
+    padding-block: 0.6rem;
+  }
+
+  .wordmark {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--navy);
+    line-height: 1.1;
+    margin-right: auto;
+  }
+
+  .wm-name {
+    font-weight: 800;
+    font-size: 1.125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .wm-tag {
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--sky);
+    margin-top: 0.2rem;
+  }
+
+  nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 0.25rem 1.75rem;
+  }
+
+  nav a {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--navy);
+    padding-block: 0.4rem;
+    border-bottom: 2px solid transparent;
+  }
+
+  nav a:hover {
+    border-bottom-color: var(--sky);
+  }
+
+  .header-btn {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.8125rem;
+  }
+
+  .site-footer {
+    background: var(--navy);
+    color: rgb(255 255 255 / 0.85);
+    padding-block: 3rem;
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem 2.5rem;
+  }
+
+  .wordmark.light,
+  .wordmark.light .wm-tag {
+    color: var(--white);
+  }
+
+  .wordmark.light .wm-tag {
+    opacity: 0.75;
+  }
+
+  .foot ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+  }
+
+  .foot ul a {
+    color: var(--white);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .foot ul a:hover {
+    text-decoration: underline;
+  }
+
+  .copy {
+    width: 100%;
+    font-size: 0.8125rem;
+    opacity: 0.7;
+    border-top: 1px solid rgb(255 255 255 / 0.2);
+    padding-top: 1.25rem;
+  }
+
+  @media (max-width: 52rem) {
+    .bar {
+      flex-wrap: wrap;
+    }
+
+    nav {
+      order: 3;
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    nav ul {
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    nav a {
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+    }
+
+    .wm-tag {
+      letter-spacing: 0.26em;
+    }
+
+    .header-btn {
+      min-height: 2.5rem;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.75rem;
+    }
+  }
+</style>

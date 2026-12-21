@@ -1,0 +1,234 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Gear from './Gear.astro';
+
+interface Props {
+  project: {
+    title: string;
+    status: string;
+    category?: string;
+    summary: string;
+    image?: ImageMetadata;
+    imageAlt: string;
+    specs: { label: string; value: string }[];
+    links: { label: string; url: string }[];
+  };
+  eager?: boolean;
+}
+
+const { project: p, eager = false } = Astro.props;
+---
+
+<article class="card">
+  <div class="media">
+    {
+      p.image ? (
+        <Image
+          src={p.image}
+          alt={p.imageAlt}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 60rem) 26rem, 100vw"
+          loading={eager ? 'eager' : 'lazy'}
+        />
+      ) : (
+        <div class="no-photo">
+          <Gear size={88} />
+          <p class="np-title">{p.title}</p>
+          <p class="np-note">Photos coming soon</p>
+        </div>
+      )
+    }
+  </div>
+
+  <div class="body">
+    <p class="status">{p.status}</p>
+    <h3>{p.title}</h3>
+    {p.category && <p class="category">{p.category}</p>}
+    <p class="summary">{p.summary}</p>
+
+    {
+      p.specs.length > 0 && (
+        <div class="specs">
+          <p class="specs-title">Spec sheet</p>
+          <dl>
+            {p.specs.map((s) => (
+              <div>
+                <dt>{s.label}</dt>
+                <dd>{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )
+    }
+
+    {
+      p.links.length > 0 && (
+        <ul class="links">
+          {p.links.map((l) => (
+            <li>
+              <a href={l.url}>{l.label}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .card {
+    display: grid;
+    grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+
+  .media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: 4 / 3;
+  }
+
+  .no-photo {
+    height: 100%;
+    min-height: 16rem;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.25rem;
+    background: var(--mist);
+    border-right: 1px solid var(--line);
+    color: var(--gear);
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .no-photo :global(svg) {
+    color: #c9d6e3;
+    margin-bottom: 0.75rem;
+  }
+
+  .np-title {
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy);
+    font-size: 0.875rem;
+  }
+
+  .np-note {
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  .body {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .status {
+    display: inline-block;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--navy);
+    border: 1.5px solid var(--sky);
+    padding: 0.2rem 0.6rem;
+    margin-bottom: 0.9rem;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .category {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--navy);
+    padding: 0.2rem 0.6rem;
+  }
+
+  .summary {
+    margin-top: 1rem;
+    max-width: 38rem;
+  }
+
+  .specs {
+    margin-top: 1.5rem;
+  }
+
+  .specs-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  dl {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  dt {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy);
+    padding-top: 0.15rem;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .links {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 52rem) {
+    .card {
+      grid-template-columns: 1fr;
+    }
+
+    .no-photo {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+      min-height: 12rem;
+    }
+
+    dl div {
+      grid-template-columns: 6.5rem 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,107 @@
+# ─────────────────────────────────────────────────────────────
+#  ALL THE TEXT ON THE SITE LIVES IN THIS FILE.
+#  Replace each placeholder with your own words, save, and the site updates.
+#
+#  Tips
+#  - Lines starting with # are notes and don't show on the site.
+#  - Keep the indentation (the spaces at the start of lines) exactly as it is.
+#  - If a line of text contains a colon (:), put the whole text in quotes:
+#      title: "Rover: version 2"
+#  - To add another project, experience or award, copy one whole block
+#    (from its "- " line to the line before the next "- ") and paste it below.
+# ─────────────────────────────────────────────────────────────
+
+# ── Top of the page ──────────────────────────────────────────
+
+name: Your Name
+tagline: Robotics portfolio # shown in spaced letters under your name
+headline: One line about what you build # the big line on the first screen
+intro: One or two sentences about what you work on, and what you're looking for, such as a summer internship.
+affiliation: School or team name # optional, shown under the buttons
+
+# Use an email you check. Never add a phone number or home address.
+email: you@example.com
+
+# Profiles to show in the contact section. Delete any you don't use.
+links:
+  - label: GitHub
+    url: https://github.com/your-username
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/your-name
+
+# ── About ────────────────────────────────────────────────────
+
+about:
+  heading: A short headline about you
+  paragraphs:
+    - Two or three sentences introducing yourself. What do you like to build or figure out, and how did you get into it?
+    - A second paragraph about what you're working on now, or what you want to learn next.
+  skills: # shown in the box beside the About text
+    - Skill or tool
+    - Skill or tool
+    - Skill or tool
+    - Skill or tool
+
+# ── Projects ─────────────────────────────────────────────────
+# Best project first. For a photo, put the image in src/content/images/
+# and set image: ./images/your-photo.jpg (and describe it in imageAlt).
+
+projects:
+  - title: Project one
+    status: Finished # Finished, In progress, or anything short
+    category: Type of project
+    summary: Two or three sentences on what it is, what it does and what you did. Mention one result or number if you have it.
+    # image: ./images/project-one.jpg
+    # imageAlt: What the photo shows
+    specs: # the facts box. Change the labels to whatever fits the project.
+      - label: My role
+        value: What you personally did
+      - label: Team
+        value: Solo, or how many people
+      - label: Tools
+        value: Software, hardware, languages
+      - label: Result
+        value: Award, measurement or outcome
+    links: # optional: code, video, design files
+      - label: Watch the video
+        url: https://www.youtube.com/watch?v=XXXXXXXXXXX
+
+  - title: Project two
+    status: In progress
+    category: Type of project
+    summary: Two or three sentences on what it is, what it does and what you did.
+    specs:
+      - label: My role
+        value: What you personally did
+      - label: Team
+        value: Solo, or how many people
+      - label: Tools
+        value: Software, hardware, languages
+
+# ── Experience ───────────────────────────────────────────────
+# Teams, clubs, jobs, research and volunteering. Most recent first.
+
+experience:
+  - role: Role or title
+    organization: Team, club, lab or company
+    dates: 2025–present
+    text: One line on what you do there and any result.
+  - role: Role or title
+    organization: Team, club, lab or company
+    dates: 2024–2025
+    text: One line on what you did there and any result.
+
+# ── Awards ───────────────────────────────────────────────────
+
+awards:
+  - title: Award or competition result
+    year: 2026
+    text: One line of context, such as the event or how many entered.
+  - title: Program, scholarship or recognition
+    year: 2025
+
+# ── Contact ──────────────────────────────────────────────────
+
+contact:
+  heading: Get in touch
+  text: I'm looking for internship and research opportunities. Email is the best way to reach me.

@@ -1,0 +1,44 @@
+---
+import Gear from './Gear.astro';
+
+interface Props {
+  label: string;
+  heading: string;
+  id: string;
+  lede?: string;
+}
+
+const { label, heading, id, lede } = Astro.props;
+---
+
+<header class="head">
+  <p class="eyebrow">{label}</p>
+  <h2 class="h-section" id={id}>{heading}</h2>
+  {lede && <p class="lede">{lede}</p>}
+  <Gear class="gear" size={190} />
+</header>
+
+<style>
+  .head {
+    position: relative;
+    isolation: isolate;
+    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .head :global(.gear) {
+    position: absolute;
+    top: -2.5rem;
+    right: -1rem;
+    color: var(--gear);
+    z-index: -1;
+  }
+
+  @media (max-width: 40rem) {
+    .head :global(.gear) {
+      width: 120px;
+      height: 120px;
+      top: -1.5rem;
+      right: -2rem;
+    }
+  }
+</style>

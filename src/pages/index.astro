@@ -1,0 +1,397 @@
+---
+import Base from '../layouts/Base.astro';
+import Gear from '../components/Gear.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getPortfolio, hasResume } from '../lib/helpers';
+
+const p = await getPortfolio();
+---
+
+<Base>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-name">
+    <Gear class="hero-gear big" size={420} teeth={14} />
+    <Gear class="hero-gear small" size={240} teeth={10} />
+    <div class="wrap hero-inner">
+      <h1 id="hero-name" class="name">
+        {p.name}
+        <span class="name-tag">{p.tagline}</span>
+      </h1>
+      <p class="headline">{p.headline}</p>
+      <p class="intro">{p.intro}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#projects">See my projects</a>
+        {
+          hasResume ? (
+            <a class="btn btn-secondary" href="/resume.pdf">Résumé (PDF)</a>
+          ) : (
+            <a class="btn btn-secondary" href="#contact">Contact me</a>
+          )
+        }
+      </div>
+      {p.affiliation && <p class="affiliation">{p.affiliation}</p>}
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section alt" aria-labelledby="about">
+    <div class="wrap">
+      <SectionHead label="About" heading={p.about.heading} id="about" />
+      <div class="about-grid">
+        <div class="about-text">
+          {p.about.paragraphs.map((para) => <p>{para}</p>)}
+        </div>
+        {
+          p.about.skills.length > 0 && (
+            <aside class="side-box" aria-label="Skills">
+              <p class="box-title">Skills</p>
+              <ul class="dash-list">
+                {p.about.skills.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ul>
+            </aside>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  {
+    p.projects.length > 0 && (
+      <section class="section" aria-labelledby="projects">
+        <div class="wrap">
+          <SectionHead
+            label="Projects"
+            heading="What I've built"
+            id="projects"
+            lede="Each project lists what I did myself, the tools I used and how it turned out."
+          />
+          <div class="cards">
+            {p.projects.map((project, i) => (
+              <ProjectCard project={project} eager={i === 0} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Experience and awards -->
+  {
+    (p.experience.length > 0 || p.awards.length > 0) && (
+      <section class="section alt" aria-labelledby="experience">
+        <div class="wrap">
+          <SectionHead label="Experience" heading="Teams, roles and recognition" id="experience" />
+          <div class="exp-grid">
+            <ol class="roles">
+              {p.experience.map((e) => (
+                <li>
+                  <p class="dates">{e.dates}</p>
+                  <h3>{e.role}</h3>
+                  <p class="org">{e.organization}</p>
+                  {e.text && <p class="role-text">{e.text}</p>}
+                </li>
+              ))}
+            </ol>
+            {p.awards.length > 0 && (
+              <aside class="side-box" aria-label="Awards">
+                <p class="box-title">Awards</p>
+                <ul class="awards">
+                  {p.awards.map((a) => (
+                    <li>
+                      <span class="year">{a.year}</span>
+                      <span class="award-title">{a.title}</span>
+                      {a.text && <span class="award-text">{a.text}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </aside>
+            )}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Contact -->
+  <section class="section" aria-labelledby="contact">
+    <div class="wrap">
+      <SectionHead label="Contact" heading={p.contact.heading} id="contact" lede={p.contact.text} />
+      <dl class="contact">
+        <div>
+          <dt>Email</dt>
+          <dd><a href={`mailto:${p.email}`}>{p.email}</a></dd>
+        </div>
+        {
+          p.links.map((l) => (
+            <div>
+              <dt>{l.label}</dt>
+              <dd>
+                <a href={l.url}>{l.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a>
+              </dd>
+            </div>
+          ))
+        }
+        {
+          hasResume && (
+            <div>
+              <dt>Résumé</dt>
+              <dd>
+                <a href="/resume.pdf">Download PDF</a>
+              </dd>
+            </div>
+          )
+        }
+      </dl>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding-block: clamp(4rem, 10vw, 7.5rem) clamp(4rem, 9vw, 6.5rem);
+  }
+
+  .hero :global(.hero-gear) {
+    position: absolute;
+    color: var(--gear);
+    z-index: -1;
+  }
+
+  .hero :global(.hero-gear.big) {
+    top: -4rem;
+    right: -6rem;
+  }
+
+  .hero :global(.hero-gear.small) {
+    top: 15rem;
+    right: 16rem;
+  }
+
+  .name {
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1;
+    overflow-wrap: break-word;
+  }
+
+  .name-tag {
+    font-size: clamp(0.8125rem, 2vw, 1.125rem);
+    font-weight: 500;
+    letter-spacing: 0.55em;
+    color: var(--sky);
+    margin-top: 0.9rem;
+  }
+
+  .headline {
+    margin-top: clamp(2rem, 5vw, 3rem);
+    max-width: 22ch;
+    font-size: clamp(1.75rem, 4.5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.15;
+    text-transform: uppercase;
+    color: var(--navy);
+    text-wrap: balance;
+  }
+
+  .intro {
+    margin-top: 1.25rem;
+    max-width: 36rem;
+    font-size: 1.1875rem;
+    color: var(--navy);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2.25rem;
+  }
+
+  .affiliation {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    max-width: 26rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+
+  /* About */
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+    gap: 2.5rem 4rem;
+    align-items: start;
+  }
+
+  .about-text {
+    max-width: 38rem;
+    font-size: 1.125rem;
+  }
+
+  .about-text p + p {
+    margin-top: 1.25rem;
+  }
+
+  /* Projects */
+  .cards {
+    display: grid;
+    gap: 2rem;
+  }
+
+  /* Experience */
+  .exp-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+    gap: 2.5rem 4rem;
+    align-items: start;
+  }
+
+  .roles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .roles li {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--navy);
+    padding: 1.25rem 1.5rem;
+  }
+
+  .dates {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sky);
+  }
+
+  .roles h3 {
+    margin-top: 0.3rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .org {
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .role-text {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .awards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .awards li {
+    display: grid;
+    gap: 0.15rem;
+    padding-block: 0.9rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .awards li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .year {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--sky);
+  }
+
+  .award-title {
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.4;
+  }
+
+  .award-text {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* Contact */
+  .contact {
+    margin: 0;
+    max-width: 40rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .contact div {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+
+  .contact dt {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+
+  .contact dd {
+    margin: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 52rem) {
+    .about-grid,
+    .exp-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero :global(.hero-gear.big) {
+      width: 260px;
+      height: 260px;
+      right: -5rem;
+    }
+
+    .hero :global(.hero-gear.small) {
+      display: none;
+    }
+
+    .contact div {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+// Decorative gear outline drawn in code (no image file needed).
+interface Props {
+  size?: number;
+  teeth?: number;
+  class?: string;
+}
+
+const { size = 220, teeth = 12, class: className } = Astro.props;
+
+const c = 100;
+const outer = 92;
+const root = 76;
+const step = (Math.PI * 2) / teeth;
+const points: string[] = [];
+for (let i = 0; i < teeth; i++) {
+  const a = i * step;
+  const at = (r: number, t: number) =>
+    `${(c + r * Math.cos(a + t * step)).toFixed(2)},${(c + r * Math.sin(a + t * step)).toFixed(2)}`;
+  points.push(at(root, 0), at(root, 0.18), at(outer, 0.3), at(outer, 0.7), at(root, 0.82));
+}
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox="0 0 200 200"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="6"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  <polygon points={points.join(' ')} />
+  <circle cx="100" cy="100" r="50" stroke-dasharray="7 9" />
+  <circle cx="100" cy="100" r="24" />
+</svg>
