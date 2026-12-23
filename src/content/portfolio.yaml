@@ -1,107 +1,195 @@
 # ─────────────────────────────────────────────────────────────
 #  ALL THE TEXT ON THE SITE LIVES IN THIS FILE.
-#  Replace each placeholder with your own words, save, and the site updates.
+#  Edit any line, save, and the site updates.
 #
 #  Tips
 #  - Lines starting with # are notes and don't show on the site.
 #  - Keep the indentation (the spaces at the start of lines) exactly as it is.
-#  - If a line of text contains a colon (:), put the whole text in quotes:
-#      title: "Rover: version 2"
-#  - To add another project, experience or award, copy one whole block
+#  - If a line of text contains ": " or " #" (like a team number), put the
+#    whole text in quotes:  organization: "FTC Team #32785 Guided Motion"
+#    Without quotes, everything after " #" is treated as a note and disappears.
+#  - To add another project, role or award, copy one whole block
 #    (from its "- " line to the line before the next "- ") and paste it below.
+#  - Photos live in src/content/images/ and are referenced as ./images/name.jpg
 # ─────────────────────────────────────────────────────────────
 
 # ── Top of the page ──────────────────────────────────────────
 
-name: Your Name
-tagline: Robotics portfolio # shown in spaced letters under your name
-headline: One line about what you build # the big line on the first screen
-intro: One or two sentences about what you work on, and what you're looking for, such as a summer internship.
-affiliation: School or team name # optional, shown under the buttons
+name: Ahmed Ceyhan
+tagline: Engineering portfolio
+headline: I design, 3D print and build aircraft and robots
+intro: High school student working on a 3D-printed fixed-wing drone, competition robots and a school makers club. Looking for engineering internship and research opportunities.
+affiliation: "FTC Team #32785 Guided Motion and FRC Team #11727 SlipStream"
 
-# Use an email you check. Never add a phone number or home address.
-email: you@example.com
+# Add the email address reviewers should use. Never add a phone number or home address.
+email: ""
 
-# Profiles to show in the contact section. Delete any you don't use.
-links:
-  - label: GitHub
-    url: https://github.com/your-username
-  - label: LinkedIn
-    url: https://www.linkedin.com/in/your-name
+# Profiles to show in the contact section, e.g. GitHub, LinkedIn, Onshape, YouTube.
+links: []
 
 # ── About ────────────────────────────────────────────────────
 
 about:
-  heading: A short headline about you
+  heading: Learning by building, testing and rebuilding
   paragraphs:
-    - Two or three sentences introducing yourself. What do you like to build or figure out, and how did you get into it?
-    - A second paragraph about what you're working on now, or what you want to learn next.
-  skills: # shown in the box beside the About text
-    - Skill or tool
-    - Skill or tool
-    - Skill or tool
-    - Skill or tool
+    - I started in 2024 as a hobbyist, building a 2.5-meter RC plane out of foam board. It never flew, but it taught me basic electronics, aerodynamics and fabrication. Getting a Bambu Lab P1S 3D printer pushed me to learn CAD in Onshape, and I've been designing, printing and redesigning ever since.
+    - "I'm Design Lead and Team Captain of FTC Team #32785 Guided Motion, on the mechanical team for FRC Team #11727 SlipStream, and founder of my school's Makers Club. I also co-founded and mentor a combat robotics team for 8th graders, where we teach CAD, mechanical design and wiring."
+  skills:
+    - CAD in Onshape
+    - "3D printing: ASA, ABS, lattice structures and zoned infill"
+    - Airfoil selection and tail design
+    - Electronics, wiring and LiPo power systems
+    - Flight controllers, GPS and telemetry (ArduPlane)
+    - Laser cutting and CNC machining
+    - Teaching CAD and mentoring teams
+    - Club leadership and fundraising
 
 # ── Projects ─────────────────────────────────────────────────
-# Best project first. For a photo, put the image in src/content/images/
-# and set image: ./images/your-photo.jpg (and describe it in imageAlt).
 
 projects:
-  - title: Project one
-    status: Finished # Finished, In progress, or anything short
-    category: Type of project
-    summary: Two or three sentences on what it is, what it does and what you did. Mention one result or number if you have it.
-    # image: ./images/project-one.jpg
-    # imageAlt: What the photo shows
-    specs: # the facts box. Change the labels to whatever fits the project.
-      - label: My role
-        value: What you personally did
-      - label: Team
-        value: Solo, or how many people
-      - label: Tools
-        value: Software, hardware, languages
-      - label: Result
-        value: Award, measurement or outcome
-    links: # optional: code, video, design files
-      - label: Watch the video
-        url: https://www.youtube.com/watch?v=XXXXXXXXXXX
-
-  - title: Project two
+  - title: Fixed-wing UAV for civil infrastructure scanning
     status: In progress
-    category: Type of project
-    summary: Two or three sentences on what it is, what it does and what you did.
+    category: Aircraft design
+    summary: A 3D-printed fixed-wing drone I'm building to scan civil infrastructure, now on its third version. Each rebuild fixed what the last one got wrong. The latest airframe weighs about 600 g without electronics, roughly half of version 2, after I redesigned it as a geodesic lattice with infill set by zone.
+    image: ./images/uav-v3-cad.jpg
+    imageAlt: CAD render of version 3, a twin-boom pusher with a lattice-structured wing
     specs:
       - label: My role
-        value: What you personally did
-      - label: Team
-        value: Solo, or how many people
+        value: Design, CAD, 3D printing and electronics
+      - label: Wingspan
+        value: About 2.8 m
+      - label: Airframe
+        value: Printed ASA geodesic lattice with saddle formers
+      - label: Airfoil
+        value: Wortmann FX 63-137
+      - label: Weight
+        value: About 600 g without electronics, down from 1.1–1.2 kg
+      - label: Power
+        value: 4S 6500 mAh LiPo, 800 KV 4250 motor, 13x6.5 folding prop
+      - label: Autonomy
+        value: Matek H743-Wing V3 flight controller, GPS, 915 MHz telemetry
       - label: Tools
-        value: Software, hardware, languages
+        value: Onshape, Bambu Lab P1S
+    links:
+      - label: Design calculations
+        url: https://docs.google.com/document/d/1NuWqSW-WmVVlhAZIVZesIoRb5spOxhxQl9TSTmc35Ig/edit
+    story:
+      - heading: "Version 1: foam board (2024–2025)"
+        points:
+          - Started as a hobby project, a 2.5 m wingspan RC plane made of foam board, with some 3D-printed parts and carbon tube supports.
+          - 3S 3500 mAh LiPo, 800 KV 4250 brushless motor, 60 A ESC, four MG996R metal-gear servos and a 13x6 three-blade prop.
+          - An all-up weight of 8.5 lb and an inconsistent airfoil along the wing meant a successful flight wasn't possible.
+          - It taught me basic electronic theory and components, aerodynamics and fabrication.
+      - heading: "Version 2: 3D-printed twin-boom (2025–2026)"
+        points:
+          - Getting a Bambu Lab P1S gave me the precision to print complex, multi-part designs, and pushed me to build my CAD skills in Onshape.
+          - A twin-boom pusher with an inverted V-tail and a wingspan of about 2.8 m (0.508 m² planform), printed in ASA.
+          - A tapered wing from a 245 mm root chord to a 118 mm tip chord.
+          - A hybrid spar, with a 3.95 ft aluminum center section and carbon fiber tubes out to the wingtips.
+          - A modular fuselage of separate printed cover shells, wing root, landing gear root and motor mount, with tricycle landing gear and a 4250 800 KV motor driving a 12x6 three-blade prop.
+          - A lattice wing structure instead of a built-up wing, for better torsional stiffness and a wing that prints as a single self-supporting part.
+          - I was still learning how infill and wall loops affect weight, so I printed everything at 2 walls and 20% infill. The fuselage came out at 1.1–1.2 kg without electronics, no real improvement over the foam plane.
+      - heading: "Version 3: geodesic lattice (2025–2026)"
+        points:
+          - Rebuilt the solid shells as a geodesic lattice with saddle formers, and set infill by zone, full around the spar holes, a 40% truss band, and 7% where loads are low.
+          - Removed the landing gear (about 300 g). The airframe dropped to about 600 g, roughly a 50% weight reduction.
+          - Switched from the S1223 airfoil to the Wortmann FX 63-137. At Re = 200,000 the S1223 forms a long laminar separation bubble (about 40% of chord) and sheds lift gradually, but at Re = 60,000–100,000 the bubble can't reattach, which causes an abrupt stall. The FX 63-137 gives up about 20–25% of the S1223's maximum lift for a much gentler stall, better cruise efficiency (L/D), less nose-down pitching moment and a thicker section that's easier to build a spar into.
+          - Extended the inverted V-tail from about 330 mm to 700 mm. A tail that close to the fuselage has little leverage, which sharply reduces yaw damping, risks Dutch roll and puts the tail in the fuselage's turbulent wake.
+          - Replaced the 12x6 three-blade prop with a 13x6.5 two-blade folding prop, for a better thrust-to-weight ratio and because there's no landing gear.
+      - heading: Electronics for NDVI scanning and autonomy
+        points:
+          - Base electronics are a 4S 6500 mAh LiPo, 800 KV 4250 brushless motor, 100 A ESC with built-in BEC, six MG90 metal-gear micro servos, an FS-iA6 receiver and FS-i6 transmitter.
+          - For NDVI scanning and autonomy, a Matek H743-Wing V3 flight controller running ArduPlane, an HGLRC M100 5883 GPS and a V5 100 mW 915 MHz telemetry radio.
+    gallery:
+      - image: ./images/uav-v1-foam-plane.jpg
+        caption: Version 1, the foam board plane
+      - image: ./images/uav-v1-wing-ribs.jpg
+        caption: Version 1 wing under construction
+      - image: ./images/uav-v2-cad.jpg
+        caption: Version 2 in Onshape
+      - image: ./images/uav-v2-printed-fuselage.jpg
+        caption: Version 2 printed fuselage
+      - image: ./images/uav-v3-saddle-formers.jpg
+        caption: Version 3 saddle formers and spar
+      - image: ./images/uav-v3-lattice-wireframe.jpg
+        caption: Version 3 lattice structure
+
+  - title: Custom FTC competition robot
+    status: Award winner
+    category: FIRST Tech Challenge
+    summary: When I joined Guided Motion in its second season, the team was still running a starter-kit robot. As Design Lead and then Team Captain, I helped guide our move to a fully custom-engineered robot and mentored teammates in CAD, programming and sensor integration. Our engineering growth and documentation earned 2nd place for the Think Award out of 31 teams.
+    image: ./images/ftc-robot-cad.jpg
+    imageAlt: CAD render of the team's custom FTC robot
+    specs:
+      - label: My role
+        value: Design Lead, then Team Captain
+      - label: Team
+        value: "FTC Team #32785 Guided Motion"
+      - label: Result
+        value: 2nd place, Think Award, out of 31 teams
+      - label: Mentoring
+        value: CAD, programming and sensor integration
+    links:
+      - label: Design calculations
+        url: https://docs.google.com/document/d/1bb-f5r7dm5T0z22IhDlOITArOYdrMBO41mU348I60Ms/edit
+    gallery:
+      - image: ./images/ftc-robot.jpg
+        caption: The finished robot
+
+  - title: One-octave piano
+    status: Finished
+    category: Mechanical design
+    summary: A working single-octave piano I designed and built from scratch with Onshape, 3D-printed ABS, plywood and guitar strings. I tuned the hammer mechanism using leverage, counterweights and mechanical linkages to improve both the key action and how the keys return.
+    image: ./images/piano-build.jpg
+    imageAlt: The plywood piano frame with 3D-printed keys and hammers
+    specs:
+      - label: My role
+        value: Designed and built it
+      - label: Materials
+        value: 3D-printed ABS, plywood, guitar strings
+      - label: Mechanism
+        value: Hammer action tuned with leverage, counterweights and linkages
+      - label: Tools
+        value: Onshape
+    gallery:
+      - image: ./images/piano-cad.jpg
+        caption: The full design in Onshape
+      - image: ./images/piano-printed-parts.jpg
+        caption: Printed key and hammer parts
 
 # ── Experience ───────────────────────────────────────────────
-# Teams, clubs, jobs, research and volunteering. Most recent first.
+# Add dates (for example 2025–present) to each role.
 
 experience:
-  - role: Role or title
-    organization: Team, club, lab or company
-    dates: 2025–present
-    text: One line on what you do there and any result.
-  - role: Role or title
-    organization: Team, club, lab or company
-    dates: 2024–2025
-    text: One line on what you did there and any result.
+  - role: Team Captain and Design Lead
+    organization: "FTC Team #32785 Guided Motion"
+    text: Led the move from a starter-kit robot to a fully custom design, and mentored teammates in CAD, programming and sensor integration.
+
+  - role: Mechanical team
+    organization: "FRC Team #11727 SlipStream"
+    image: ./images/frc-drive-base.jpg
+    imageAlt: The team's robot drive base and wiring
+
+  - role: Co-Founder and Mentor
+    organization: Youth combat robotics (BattleBots) team
+    text: Co-founded a combat robotics team for 8th graders to prepare them for high school STEM programs. We run hands-on workshops in CAD, mechanical design, electrical wiring and business operations, and students learn to work as an engineering team, communicating across sub-teams, managing deadlines and solving design problems together.
+    image: ./images/combat-robot.jpg
+    imageAlt: A small combat robot built by the team
+
+  - role: Founder and President
+    organization: Makers Club
+    text: Founded a design and fabrication club that takes project requests from teachers, staff and other clubs and builds them with Onshape, 3D printing, laser cutting and CNC machining. Led the first project, a custom chess set for the school library, while coordinating 10 members with self-paced CAD lessons. I run a six-person officer team and fundraising through ASB and SnapRaise, and we're planning an open-source prosthetic hand as our flagship project, to be released free for public use.
+    image: ./images/makers-club-chess-set.jpg
+    imageAlt: CAD model of the club's custom chess set
 
 # ── Awards ───────────────────────────────────────────────────
 
 awards:
-  - title: Award or competition result
-    year: 2026
-    text: One line of context, such as the event or how many entered.
-  - title: Program, scholarship or recognition
-    year: 2025
+  - title: 2nd place, Think Award
+    text: "FTC Team #32785 Guided Motion, out of 31 teams, for engineering growth and documentation"
 
 # ── Contact ──────────────────────────────────────────────────
 
 contact:
   heading: Get in touch
-  text: I'm looking for internship and research opportunities. Email is the best way to reach me.
+  text: I'm looking for engineering internship and research opportunities.

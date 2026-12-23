@@ -224,6 +224,12 @@ p {
   margin-bottom: 1rem;
 }
 
+@media (max-width: 52rem) {
+  html {
+    scroll-padding-top: 7.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

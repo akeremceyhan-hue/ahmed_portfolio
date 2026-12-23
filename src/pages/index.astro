@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Gear from '../components/Gear.astro';
 import SectionHead from '../components/SectionHead.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import { Image } from 'astro:assets';
 import { getPortfolio, hasResume } from '../lib/helpers';
 
 const p = await getPortfolio();
@@ -26,7 +27,7 @@ const p = await getPortfolio();
           hasResume ? (
             <a class="btn btn-secondary" href="/resume.pdf">Résumé (PDF)</a>
           ) : (
-            <a class="btn btn-secondary" href="#contact">Contact me</a>
+            <a class="btn btn-secondary" href="#experience">Experience</a>
           )
         }
       </div>
@@ -88,11 +89,16 @@ const p = await getPortfolio();
           <div class="exp-grid">
             <ol class="roles">
               {p.experience.map((e) => (
-                <li>
-                  <p class="dates">{e.dates}</p>
-                  <h3>{e.role}</h3>
-                  <p class="org">{e.organization}</p>
-                  {e.text && <p class="role-text">{e.text}</p>}
+                <li class:list={{ 'has-image': e.image }}>
+                  {e.image && (
+                    <Image class="role-img" src={e.image} alt={e.imageAlt} widths={[320, 640]} sizes="(min-width: 52rem) 12rem, 100vw" />
+                  )}
+                  <div class="role-body">
+                    {e.dates && <p class="dates">{e.dates}</p>}
+                    <h3>{e.role}</h3>
+                    <p class="org">{e.organization}</p>
+                    {e.text && <p class="role-text">{e.text}</p>}
+                  </div>
                 </li>
               ))}
             </ol>
@@ -102,7 +108,7 @@ const p = await getPortfolio();
                 <ul class="awards">
                   {p.awards.map((a) => (
                     <li>
-                      <span class="year">{a.year}</span>
+                      {a.year && <span class="year">{a.year}</span>}
                       <span class="award-title">{a.title}</span>
                       {a.text && <span class="award-text">{a.text}</span>}
                     </li>
@@ -121,10 +127,16 @@ const p = await getPortfolio();
     <div class="wrap">
       <SectionHead label="Contact" heading={p.contact.heading} id="contact" lede={p.contact.text} />
       <dl class="contact">
-        <div>
-          <dt>Email</dt>
-          <dd><a href={`mailto:${p.email}`}>{p.email}</a></dd>
-        </div>
+        {
+          p.email && (
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href={`mailto:${p.email}`}>{p.email}</a>
+              </dd>
+            </div>
+          )
+        }
         {
           p.links.map((l) => (
             <div>
@@ -275,6 +287,22 @@ const p = await getPortfolio();
     background: var(--white);
     border: 1px solid var(--line);
     border-left: 3px solid var(--navy);
+  }
+
+  .roles li.has-image {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+
+  .roles :global(.role-img) {
+    width: 100%;
+    height: 100%;
+    min-height: 9rem;
+    object-fit: cover;
+    border-right: 1px solid var(--line);
+  }
+
+  .role-body {
     padding: 1.25rem 1.5rem;
   }
 
@@ -377,6 +405,17 @@ const p = await getPortfolio();
     .about-grid,
     .exp-grid {
       grid-template-columns: 1fr;
+    }
+
+    .roles li.has-image {
+      grid-template-columns: 1fr;
+    }
+
+    .roles :global(.role-img) {
+      aspect-ratio: 16 / 9;
+      height: auto;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
     }
 
     .hero :global(.hero-gear.big) {

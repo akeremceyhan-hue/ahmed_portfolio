@@ -20,7 +20,7 @@ const portfolio = defineCollection({
       headline: z.string(),
       intro: z.string(),
       affiliation: z.string().optional(),
-      email: z.string(),
+      email: z.string().default(''),
       links: z.array(link).default([]),
 
       about: z.object({
@@ -40,6 +40,10 @@ const portfolio = defineCollection({
             imageAlt: z.string().default(''),
             specs: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
             links: z.array(link).default([]),
+            // Extra photos shown as a strip along the bottom of the card
+            gallery: z.array(z.object({ image: image(), caption: z.string() })).default([]),
+            // The longer write-up, shown when a reader opens "Read the build story"
+            story: z.array(z.object({ heading: z.string(), points: z.array(z.string()) })).default([]),
           }),
         )
         .default([]),
@@ -49,14 +53,16 @@ const portfolio = defineCollection({
           z.object({
             role: z.string(),
             organization: z.string(),
-            dates: z.string(),
+            dates: z.string().optional(),
             text: z.string().optional(),
+            image: image().optional(),
+            imageAlt: z.string().default(''),
           }),
         )
         .default([]),
 
       awards: z
-        .array(z.object({ title: z.string(), year: z.coerce.string(), text: z.string().optional() }))
+        .array(z.object({ title: z.string(), year: z.coerce.string().optional(), text: z.string().optional() }))
         .default([]),
 
       contact: z.object({

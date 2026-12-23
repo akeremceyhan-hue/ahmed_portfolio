@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Gear from './Gear.astro';
 
@@ -13,11 +13,16 @@ interface Props {
     imageAlt: string;
     specs: { label: string; value: string }[];
     links: { label: string; url: string }[];
+    gallery: { image: ImageMetadata; caption: string }[];
+    story: { heading: string; points: string[] }[];
   };
   eager?: boolean;
 }
 
 const { project: p, eager = false } = Astro.props;
+
+// Larger copies of the gallery photos, opened when a thumbnail is clicked.
+const fullSize = await Promise.all(p.gallery.map((g) => getImage({ src: g.image, width: Math.min(1600, g.image.width) })));
 ---
 
 <article class="card">
@@ -74,7 +79,42 @@ const { project: p, eager = false } = Astro.props;
         </ul>
       )
     }
+
+    {
+      p.story.length > 0 && (
+        <details class="story">
+          <summary>Read the build story</summary>
+          <div class="story-body">
+            {p.story.map((s) => (
+              <section>
+                <h4>{s.heading}</h4>
+                <ul class="dash-list">
+                  {s.points.map((pt) => (
+                    <li>{pt}</li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </details>
+      )
+    }
   </div>
+
+  {
+    p.gallery.length > 0 && (
+      <ul class="gallery" aria-label={`More photos of ${p.title}`}>
+        {p.gallery.map((g, i) => (
+          <li>
+            <a href={fullSize[i].src} target="_blank" rel="noopener">
+              <Image src={g.image} alt={g.caption} widths={[240, 480]} sizes="(min-width: 60rem) 11rem, 45vw" />
+            </a>
+            <p>{g.caption}</p>
+          </li>
+        ))}
+      </ul>
+    )
+  }
 </article>
 
 <style>
@@ -85,15 +125,19 @@ const { project: p, eager = false } = Astro.props;
     border: 1px solid var(--line);
   }
 
+  .media {
+    align-self: start;
+  }
+
   .media img {
     width: 100%;
-    height: 100%;
+    height: auto;
     object-fit: cover;
     aspect-ratio: 4 / 3;
   }
 
   .no-photo {
-    height: 100%;
+    aspect-ratio: 4 / 3;
     min-height: 16rem;
     display: grid;
     place-content: center;
@@ -216,9 +260,90 @@ const { project: p, eager = false } = Astro.props;
     font-size: 0.9375rem;
   }
 
+  /* The longer write-up, folded away until opened */
+  .story {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .story summary {
+    cursor: pointer;
+    padding-block: 0.9rem 0.2rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--navy);
+    list-style-position: outside;
+  }
+
+  .story summary:hover {
+    color: var(--sky);
+  }
+
+  .story-body {
+    padding-top: 0.5rem;
+    max-width: 40rem;
+  }
+
+  .story section + section {
+    margin-top: 1.5rem;
+  }
+
+  .story h4 {
+    margin: 0 0 0.6rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .story li {
+    font-size: 0.9375rem;
+  }
+
+  /* Strip of extra photos along the bottom of the card */
+  .gallery {
+    grid-column: 1 / -1;
+    list-style: none;
+    margin: 0;
+    padding: 1.25rem clamp(1.5rem, 3vw, 2.25rem) 1.5rem;
+    border-top: 1px solid var(--line);
+    background: var(--mist);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: 1rem;
+  }
+
+  .gallery a {
+    display: block;
+    border: 1px solid var(--line);
+    background: var(--white);
+  }
+
+  .gallery a:hover {
+    border-color: var(--sky);
+  }
+
+  .gallery img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .gallery p {
+    margin-top: 0.4rem;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
   @media (max-width: 52rem) {
     .card {
       grid-template-columns: 1fr;
+    }
+
+    .gallery {
+      grid-template-columns: repeat(2, 1fr);
     }
 
     .no-photo {

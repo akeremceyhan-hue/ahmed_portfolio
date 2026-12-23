@@ -55,12 +55,14 @@ Each project has:
 - `summary`: two or three sentences, including what he did himself
 - `specs`: the facts box. Labels can be anything that fits: My role, Team, Tools, Weight, Drive, Result...
 - `links` (optional): code, video, design files
-- `image` and `imageAlt` (optional): a photo from `src/content/images/`
+- `image` and `imageAlt` (optional): the main photo, from `src/content/images/`
+- `gallery` (optional): extra photos with captions, shown as a strip along the bottom of the card
+- `story` (optional): the longer write-up, in sections of bullet points, behind a "Read the build story" button
 
 **Three rules for editing the file:**
 
 1. Keep the spaces at the start of each line exactly as they are.
-2. If a piece of text contains a colon (`:`), put it in quotes: `title: "Rover: version 2"`.
+2. If a piece of text contains `: ` or ` #` (like a team number), put it in quotes: `organization: "FTC Team #32785 Guided Motion"`. Without quotes, everything after ` #` disappears.
 3. To add another project, role or award, copy a whole block (from its `- ` line down to the next `- `) and paste it underneath.
 
 Sections with nothing in them (for example no awards) disappear automatically.
