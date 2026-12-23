@@ -7,7 +7,13 @@ import { parse } from 'yaml';
 // This file checks that it has everything the page needs. If the build fails,
 // the error message names the field that's missing or wrong.
 
-const link = z.object({ label: z.string(), url: z.url('Links need a full address starting with https://') });
+// A link is either a full web address (https://...) or a page on this site (/projects/...).
+const link = z.object({
+  label: z.string(),
+  url: z.union([z.url(), z.string().startsWith('/')], {
+    message: 'Links need a full address starting with https://, or a page on this site starting with /',
+  }),
+});
 
 const portfolio = defineCollection({
   loader: file('src/content/portfolio.yaml', {
@@ -57,6 +63,7 @@ const portfolio = defineCollection({
             text: z.string().optional(),
             image: image().optional(),
             imageAlt: z.string().default(''),
+            link: link.optional(),
           }),
         )
         .default([]),

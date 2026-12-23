@@ -1,0 +1,155 @@
+---
+// Layout for Markdown pages such as src/pages/projects/uav-calculations.md
+// Front matter fields: title, label (small text above the title), lede, back (link back), backLabel
+import Base from './Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+
+const { frontmatter } = Astro.props;
+---
+
+<Base title={frontmatter.title}>
+  <section class="section">
+    <div class="wrap">
+      {
+        frontmatter.back && (
+          <p class="back">
+            <a href={frontmatter.back}>{frontmatter.backLabel ?? 'Back'}</a>
+          </p>
+        )
+      }
+      <SectionHead label={frontmatter.label ?? ''} heading={frontmatter.title} id="page-title" lede={frontmatter.lede} />
+      <div class="prose">
+        <slot />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .back {
+    margin-bottom: 2rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .back a {
+    text-decoration: none;
+  }
+
+  .back a::before {
+    content: '';
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-left: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    margin-right: 0.6rem;
+    vertical-align: 0.1em;
+  }
+
+  .prose {
+    max-width: 46rem;
+  }
+
+  .prose :global(h2) {
+    margin: 3.5rem 0 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .prose :global(h3) {
+    margin: 2rem 0 0.75rem;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .prose :global(p),
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin: 0 0 1rem;
+  }
+
+  .prose :global(li + li) {
+    margin-top: 0.35rem;
+  }
+
+  /* Formulas and worked steps are written as quotes in Markdown (lines starting with >) */
+  .prose :global(blockquote) {
+    margin: 1.25rem 0;
+    padding: 1rem 1.25rem;
+    background: var(--mist);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--sky);
+    font-variant-numeric: tabular-nums;
+    color: var(--navy);
+  }
+
+  .prose :global(blockquote p) {
+    margin: 0;
+  }
+
+  .prose :global(blockquote p + p) {
+    margin-top: 0.4rem;
+  }
+
+  .prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0 1.75rem;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+    background: var(--white);
+    border-top: 1px solid var(--line);
+  }
+
+  .prose :global(th),
+  .prose :global(td) {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.6rem 0.75rem 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+    line-height: 1.45;
+  }
+
+  .prose :global(th) {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .prose :global(td:first-child) {
+    font-weight: 600;
+    color: var(--navy);
+    width: 40%;
+  }
+
+  .prose :global(img) {
+    margin: 1.5rem 0 0.5rem;
+    border: 1px solid var(--line);
+  }
+
+  .prose :global(strong) {
+    color: var(--navy);
+  }
+
+  @media (max-width: 40rem) {
+    .prose :global(td:first-child) {
+      width: auto;
+    }
+  }
+</style>

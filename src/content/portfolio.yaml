@@ -72,7 +72,7 @@ projects:
         value: Onshape, Bambu Lab P1S
     links:
       - label: Design calculations
-        url: https://docs.google.com/document/d/1NuWqSW-WmVVlhAZIVZesIoRb5spOxhxQl9TSTmc35Ig/edit
+        url: /projects/uav-calculations/
     story:
       - heading: "Version 1: foam board (2024–2025)"
         points:
@@ -113,6 +113,10 @@ projects:
         caption: Version 3 saddle formers and spar
       - image: ./images/uav-v3-lattice-wireframe.jpg
         caption: Version 3 lattice structure
+      - image: ./images/uav-v3-assembled.jpg
+        caption: Version 3 printed and assembled
+      - image: ./images/uav-v3-assembled-top.jpg
+        caption: Version 3 from above
 
   - title: Custom FTC competition robot
     status: Award winner
@@ -171,10 +175,13 @@ experience:
     imageAlt: The team's robot drive base and wiring
 
   - role: Co-Founder and Mentor
-    organization: Youth combat robotics (BattleBots) team
+    organization: Pacifica Robotics, a youth combat robotics team
     text: Co-founded a combat robotics team for 8th graders to prepare them for high school STEM programs. We run hands-on workshops in CAD, mechanical design, electrical wiring and business operations, and students learn to work as an engineering team, communicating across sub-teams, managing deadlines and solving design problems together.
     image: ./images/combat-robot.jpg
     imageAlt: A small combat robot built by the team
+    link:
+      label: Visit the team's website
+      url: https://pacificarobotics.vercel.app
 
   - role: Founder and President
     organization: Makers Club

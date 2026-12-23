@@ -98,6 +98,11 @@ const p = await getPortfolio();
                     <h3>{e.role}</h3>
                     <p class="org">{e.organization}</p>
                     {e.text && <p class="role-text">{e.text}</p>}
+                    {e.link && (
+                      <p class="role-link">
+                        <a href={e.link.url}>{e.link.label}</a>
+                      </p>
+                    )}
                   </div>
                 </li>
               ))}
@@ -332,6 +337,12 @@ const p = await getPortfolio();
     margin-top: 0.5rem;
     font-size: 0.9375rem;
     line-height: 1.6;
+  }
+
+  .role-link {
+    margin-top: 0.6rem;
+    font-size: 0.875rem;
+    font-weight: 700;
   }
 
   .awards {
