@@ -6,14 +6,17 @@ interface Props {
   heading: string;
   id: string;
   lede?: string;
+  /** Use 1 for the main heading of a page of its own. */
+  level?: 1 | 2;
 }
 
-const { label, heading, id, lede } = Astro.props;
+const { label, heading, id, lede, level = 2 } = Astro.props;
+const Heading = level === 1 ? 'h1' : 'h2';
 ---
 
 <header class="head">
   <p class="eyebrow">{label}</p>
-  <h2 class="h-section" id={id}>{heading}</h2>
+  <Heading class="h-section" id={id}>{heading}</Heading>
   {lede && <p class="lede">{lede}</p>}
   <Gear class="gear" size={190} />
 </header>

@@ -17,7 +17,7 @@ const { frontmatter } = Astro.props;
           </p>
         )
       }
-      <SectionHead label={frontmatter.label ?? ''} heading={frontmatter.title} id="page-title" lede={frontmatter.lede} />
+      <SectionHead label={frontmatter.label ?? ''} heading={frontmatter.title} id="page-title" lede={frontmatter.lede} level={1} />
       <div class="prose">
         <slot />
       </div>
